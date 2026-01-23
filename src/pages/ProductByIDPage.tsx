@@ -2,7 +2,7 @@ import { Link, useParams } from "react-router-dom"
 import { useFetchProductByID } from "../api/queries/product.query"
 import type { TProduct } from "../types/productType"
 
-function ProductByIDPage({children}){
+function ProductByIDPage(){
     debugger
     const {productID} = useParams()
     const {data, isFetching} = useFetchProductByID(productID!)
