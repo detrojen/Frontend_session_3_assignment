@@ -30,7 +30,6 @@ const cartSlice = createSlice({
             return action.payload
         },
         addCartProduct: (state, action: PayloadAction<TCartProduct>) => {
-
             return {
                 ...state,
                 products: state.products.concat([action.payload]),
@@ -45,53 +44,43 @@ const cartSlice = createSlice({
             const product = state.products.find(item => item.id === action.payload)
             console.log(product)
             if (!product) throw Error("product not found")
-            console.table({
-                ...state,
-                products: state.products.map(product=>({
-                    ...product,
-                    quantity: product.quantity+1,
-                    total:product.total + product.price,
-                    discountedTotal: (product.total + product.price) * (product.discountPercentage/100)
-                })),
-                totalQuantity: state.totalQuantity + 1,
-                total: state.total + product.price,
-                discountedTotal: state.discountedTotal + (product.total + product.price) * (product.discountPercentage/100)
-            }.products)
             return {
                 ...state,
-                products: state.products.map(product=>({
+                products: state.products.map(product=>{return product.id == action.payload ?{
                     ...product,
                     quantity: product.quantity+1,
                     total:product.total + product.price,
-                    discountedTotal: (product.total + product.price) * (product.discountPercentage/100)
-                })),
+                    discountedTotal: product.total + product.price -(product.total + product.price) * (product.discountPercentage/100)
+                } : product}),
                 totalQuantity: state.totalQuantity + 1,
                 total: state.total + product.price,
-                discountedTotal: state.discountedTotal + (product.total + product.price) * (product.discountPercentage/100)
+                discountedTotal: state.discountedTotal + (product.price-( product.price) * (product.discountPercentage/100))
             }
         },
         decreaseQuantaty: (state, action: PayloadAction<number>) => {
             const product = state.products.find(product => product.id === action.payload)
             if (!product) throw Error("product not found")
+                debugger
             return {
                 ...state,
                 products: (product.quantity == 1)? 
                 state.products.filter(item => item.id != product.id)
                 :
-                state.products.map(product=>({
+                state.products.map(product=>{return product.id == action.payload ?{
                     ...product,
-                    quantity: product.quantity+1,
+                    quantity: product.quantity-1,
                     total:product.total - product.price,
-                    discountedTotal: (product.total - product.price) * (product.discountPercentage/100)
-                })) ,
+                    discountedTotal:(product.total - product.price) -(product.total - product.price) * (product.discountPercentage/100)
+                } : product}) ,
                 totalQuantity: state.totalQuantity - 1,
                 totalProducts:  (product.quantity == 1)? state.totalProducts-1:state.totalProducts,
                 total: state.total - product.price,
-                discountedTotal: state.discountedTotal - (product.total - product.price) * (product.discountPercentage/100)
+                discountedTotal: state.discountedTotal - (product.price - (product.price * product.discountPercentage) / 100)
             }
             
         },
         removeCartProduct: (state, action: PayloadAction<number>) => {
+            debugger
             const product = state.products.find(product => product.id === action.payload)
             if (!product) throw Error("product not found")
             return {

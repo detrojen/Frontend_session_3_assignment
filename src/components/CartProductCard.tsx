@@ -25,7 +25,7 @@ function CartProductCard({id,title,thumbnail,price,quantity}:TCartProduct){
                     <p className={`h-fit m-0`}>{quantity}</p>
                     <button className={`${btn} h-fit m-0`} onClick={()=>dispatch(incQuantaty(id))}>+</button>
                 </div>
-                <button className={`${btn} bg-red-700 hover:bg-red-400 h-fit m-0`} onClick={()=>(removeCartProduct(id))}>
+                <button className={`${btn} bg-red-700 hover:bg-red-400 h-fit m-0`} onClick={()=>(dispatch(removeCartProduct(id)))}>
                     <LucideTrash2 />
                 </button>
             </div>

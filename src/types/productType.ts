@@ -41,24 +41,3 @@ export type TProduct =
       "images":string[]
       "thumbnail": string
     }
-
-export type TCartDetail = {
-      id: number,
-      products: [
-        {
-          id: number,
-          title: string,
-          price: number,
-          quantity: number,
-          total: number,
-          discountPercentage: number,
-          discountedTotal: number,
-          thumbnail: string
-        },
-      ],
-      total: number,
-      discountedTotal: number,
-      userId: number, // user id is 5
-      totalProducts: number,
-      totalQuantity: number
-    }

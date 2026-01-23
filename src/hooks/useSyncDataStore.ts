@@ -9,7 +9,6 @@ const useSyncDataStore = <T>(queryOptions: UseQueryOptions<T> &{ action : (data:
     )
     useEffect(
         ()=>{
-            console.log("inside useSyncDataStore")
             if(query.data && queryOptions.action){
                 dispatch(queryOptions.action(query.data.data))
             }

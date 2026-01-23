@@ -12,3 +12,7 @@ export const fetchProducts =  ({ search, category }:{ search: string, category: 
     }
     return api.get<TApiResoponse<TProductSlice>>(url)
 }
+
+export const fetchProductByID = (id:string)=>{
+    return api.get<TApiResoponse<TProduct>>(`/product/${id}`)
+}

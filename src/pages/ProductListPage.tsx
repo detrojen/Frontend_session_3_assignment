@@ -15,7 +15,7 @@ function ProductListPage(){
     const [category,setCategory] = useState(searchParams.get("category")??"all")
     const {isFetching} = useFetchProducts({search:query,category:category})
     const products = useAppSelector((state)=>state.products.products)
-    const total = useAppSelector((state)=>state.products.total)
+    // const total = useAppSelector((state)=>state.products.total)
 
     const categoriesData = useFetchProductCategories()
     const queryClient = useQueryClient()
